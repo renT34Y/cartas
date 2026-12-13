@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversario N:3 - Cartas Musicales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    #modal-video-container { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; }
+    #modal-video-container video, #modal-video-container audio { display: block; width: 100%; height: 54px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  </style>
+</head>
+<body>
+
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="starry-sky" aria-hidden="true">
+      <div class="stars stars-small"></div>
+      <div class="stars stars-medium"></div>
+      <div class="stars stars-large"></div>
+
+      <div class="heart-nebula" aria-hidden="true">
+        <canvas id="nebula-canvas"></canvas>
+        <div class="nebula-core"></div>
+      </div>
+    </div>
+
+    <div id="intro-photo-rain" class="photo-rain-container"></div>
+
+    <div id="shooting-stars" class="shooting-stars" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <button id="intro-heart-btn" class="saturn-btn" type="button" aria-label="Entrar a las cartas">
+        <svg class="saturn-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="saturn-planet-clip">
+              <circle cx="100" cy="100" r="50" />
+            </clipPath>
+            <clipPath id="saturn-back-clip"><rect x="0" y="0" width="200" height="100" /></clipPath>
+            <clipPath id="saturn-front-clip"><rect x="0" y="100" width="200" height="100" /></clipPath>
+
+            <linearGradient id="saturn-bands-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8e7a54" />
+              <stop offset="0.12" stop-color="#c9b484" />
+              <stop offset="0.24" stop-color="#e9dbae" />
+              <stop offset="0.36" stop-color="#bfa670" />
+              <stop offset="0.48" stop-color="#f1e4ba" />
+              <stop offset="0.6" stop-color="#cdb582" />
+              <stop offset="0.72" stop-color="#e2d0a0" />
+              <stop offset="0.84" stop-color="#b59b68" />
+              <stop offset="1" stop-color="#7f6a47" />
+            </linearGradient>
+
+            <radialGradient id="saturn-shade" cx="35%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.14" />
+              <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+              <stop offset="1" stop-color="#0a0514" stop-opacity="0.85" />
+            </radialGradient>
+
+            <g id="saturn-rings" fill-rule="evenodd">
+              <path d="M44,100 a56,15.1 0 1 0 112,0 a56,15.1 0 1 0 -112,0 z M38,100 a62,16.7 0 1 0 124,0 a62,16.7 0 1 0 -124,0 z" fill="#9d8a66" fill-opacity="0.5" />
+              <path d="M38,100 a62,16.7 0 1 0 124,0 a62,16.7 0 1 0 -124,0 z M23,100 a77,20.8 0 1 0 154,0 a77,20.8 0 1 0 -154,0 z" fill="#f1dfae" fill-opacity="0.95" />
+              <path d="M20,100 a80,21.6 0 1 0 160,0 a80,21.6 0 1 0 -160,0 z M4,100 a96,25.9 0 1 0 192,0 a96,25.9 0 1 0 -192,0 z" fill="#cdb685" fill-opacity="0.85" />
+            </g>
+          </defs>
+
+          <g transform="rotate(-20 100 100)">
+            <g clip-path="url(#saturn-back-clip)">
+              <use href="#saturn-rings" />
+            </g>
+          </g>
+
+          <g clip-path="url(#saturn-planet-clip)">
+            <rect x="50" y="50" width="100" height="100" fill="url(#saturn-bands-grad)" />
+            <g transform="rotate(-20 100 100)">
+              <ellipse cx="100" cy="109" rx="58" ry="15" fill="none" stroke="#2a1d0e" stroke-opacity="0.3" stroke-width="7" />
+            </g>
+            <circle cx="100" cy="100" r="50" fill="url(#saturn-shade)" />
+          </g>
+          <circle cx="100" cy="100" r="49.7" fill="none" stroke="rgba(255, 235, 195, 0.28)" stroke-width="1.2" />
+
+          <g transform="rotate(-20 100 100)">
+            <g clip-path="url(#saturn-front-clip)">
+              <use href="#saturn-rings" />
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <div class="intro-text">
+        <div class="intro-title-wrapper">
+          <h1 class="intro-title">Feliz aniversario N:3</h1>
+          <div class="intro-underline"></div>
+        </div>
+
+        <p class="intro-hint">Toca a Saturno para entrar ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="camping-night-bg" aria-hidden="true">
+    <div class="camp-stars camp-stars-layer-1"></div>
+    <div class="camp-stars camp-stars-layer-2"></div>
+
+    <svg class="camping-scene-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mountain-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#151029" />
+          <stop offset="100%" stop-color="#0d091a" />
+        </linearGradient>
+        <linearGradient id="mountain-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1d1433" />
+          <stop offset="100%" stop-color="#0f0a1c" />
+        </linearGradient>
+        <linearGradient id="hill-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22172b" />
+          <stop offset="35%" stop-color="#160f21" />
+          <stop offset="100%" stop-color="#0b0712" />
+        </linearGradient>
+
+        <radialGradient id="fire-ambient-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff9a3c" stop-opacity="0.55" />
+          <stop offset="40%" stop-color="#ff6a2b" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#ff6a2b" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="tent-fabric" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6b3fa0" />
+          <stop offset="60%" stop-color="#45276e" />
+          <stop offset="100%" stop-color="#2a1647" />
+        </linearGradient>
+        <linearGradient id="tent-warm-inner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffcf75" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#e07a3c" stop-opacity="0.25" />
+        </linearGradient>
+
+        <linearGradient id="skin-boy-clear" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#f6d2be" />
+          <stop offset="70%" stop-color="#fde2d2" />
+          <stop offset="100%" stop-color="#ffc899" />
+        </linearGradient>
+
+        <linearGradient id="skin-girl-brown" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%" stop-color="#9c6444" />
+          <stop offset="65%" stop-color="#b57855" />
+          <stop offset="100%" stop-color="#d69163" />
+        </linearGradient>
+
+        <linearGradient id="boy-sweater" x1="0" y1="0" x2="1" y2="0.3">
+          <stop offset="0%" stop-color="#283c66" />
+          <stop offset="75%" stop-color="#3c568a" />
+          <stop offset="100%" stop-color="#9e6d5e" />
+        </linearGradient>
+
+        <linearGradient id="girl-sweater" x1="0" y1="0" x2="1" y2="0.3">
+          <stop offset="0%" stop-color="#7d2b49" />
+          <stop offset="65%" stop-color="#a83c5e" />
+          <stop offset="100%" stop-color="#eb7c54" />
+        </linearGradient>
+      </defs>
+
+      <path d="M0,310 L140,210 L290,275 L460,165 L640,260 L820,180 L1010,270 L1190,175 L1340,250 L1440,205 L1440,420 L0,420 Z" fill="url(#mountain-far)" />
+      <path d="M0,335 L190,250 L360,310 L550,220 L760,305 L950,235 L1140,300 L1310,230 L1440,285 L1440,420 L0,420 Z" fill="url(#mountain-mid)" />
+
+      <g fill="#120b1f" opacity="0.85">
+        <polygon points="180,270 168,315 192,315" />
+        <polygon points="180,255 170,290 190,290" />
+        <polygon points="210,280 200,320 220,320" />
+        <polygon points="1220,265 1206,315 1234,315" />
+        <polygon points="1220,248 1209,288 1231,288" />
+        <polygon points="1255,275 1243,320 1267,320" />
+      </g>
+
+      <path d="M0,345 Q380,290 740,315 T1440,330 L1440,420 L0,420 Z" fill="url(#hill-ground)" />
+
+      <g transform="translate(330, 245)">
+        <ellipse cx="95" cy="92" rx="95" ry="12" fill="#090510" opacity="0.7" />
+        <polygon points="15,90 85,12 185,84 115,94" fill="url(#tent-fabric)" stroke="#8558bf" stroke-width="1" />
+        <polygon points="15,90 85,12 115,94" fill="#331c54" />
+        <polygon points="48,91 85,26 98,93" fill="url(#tent-warm-inner)" />
+        <polygon points="85,26 115,94 96,93" fill="#543084" />
+        <line x1="85" y1="12" x2="2" y2="92" stroke="#7c5ca8" stroke-width="1" opacity="0.5" />
+        <line x1="185" y1="84" x2="205" y2="90" stroke="#7c5ca8" stroke-width="1" opacity="0.5" />
+      </g>
+
+      <ellipse class="campfire-ground-glow" cx="855" cy="348" rx="250" ry="48" fill="url(#fire-ambient-glow)" />
+      <circle class="campfire-air-glow" cx="855" cy="312" r="135" fill="url(#fire-ambient-glow)" />
+
+      <g transform="translate(595, 225)">
+        <path d="M-25,118 Q65,103 165,118 Q182,126 155,134 Q65,142 -20,132 Z" fill="#63263f" stroke="#a84c65" stroke-width="1.5" />
+        <path d="M-12,123 Q65,112 152,124" fill="none" stroke="#e8996b" stroke-width="2" stroke-dasharray="8 6" opacity="0.65" />
+
+        <g class="camp-boy">
+          <path d="M22,114 Q52,106 72,118 L30,124 Z" fill="#1d243b" />
+          <path d="M16,118 C12,82 22,60 42,58 C62,58 72,80 70,118 Z" fill="url(#boy-sweater)" />
+          <rect x="37" y="45" width="13" height="16" rx="5" fill="url(#skin-boy-clear)" />
+          <circle cx="45" cy="34" r="16.5" fill="url(#skin-boy-clear)" />
+          <path d="M58,28 Q64,31 59,36" fill="url(#skin-boy-clear)" />
+          <circle cx="33" cy="36" r="3.8" fill="#ecc0ab" />
+          <ellipse cx="54" cy="37" rx="4.5" ry="2.8" fill="#ff9478" opacity="0.45" />
+          <path d="M28,38 C25,22 36,14 51,16 C59,17 63,22 60,26 C53,22 43,23 37,30 C34,34 33,40 28,38 Z" fill="#2b1d19" />
+          <path d="M52,68 Q84,74 108,88" fill="none" stroke="url(#boy-sweater)" stroke-width="12" stroke-linecap="round" />
+          <circle cx="111" cy="89" r="5.5" fill="url(#skin-boy-clear)" />
+        </g>
+
+        <g class="camp-girl">
+          <path d="M78,118 Q112,108 134,120 L84,125 Z" fill="#231c35" />
+          <path d="M68,42 C62,62 64,88 72,102 C82,104 94,95 92,70 Z" fill="#1c1118" />
+          <path d="M66,120 C64,86 72,66 90,64 C109,64 118,86 115,120 Z" fill="url(#girl-sweater)" />
+          <rect x="81" y="51" width="12" height="15" rx="5" transform="rotate(-8 87 58)" fill="url(#skin-girl-brown)" />
+          <circle cx="86" cy="41" r="15.5" fill="url(#skin-girl-brown)" />
+          <path d="M98,35 Q104,38 99,43" fill="url(#skin-girl-brown)" />
+          <circle cx="75" cy="43" r="3.5" fill="#8f583a" />
+          <circle cx="75" cy="47" r="1.4" fill="#ffdf78" />
+          <ellipse cx="95" cy="44" rx="4.5" ry="2.8" fill="#ff8563" opacity="0.4" />
+          <path d="M70,45 C67,29 78,21 93,24 C100,25 104,30 100,34 C94,30 84,30 78,37 C74,41 74,46 70,45 Z" fill="#1c1118" />
+          <path d="M72,42 C68,58 70,78 77,92" fill="none" stroke="#3b2229" stroke-width="5" stroke-linecap="round" />
+          <path d="M74,76 Q62,88 55,95" fill="none" stroke="url(#girl-sweater)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="53" cy="96" r="5" fill="url(#skin-girl-brown)" />
+          <path d="M101,34 C103,40 101,47 97,52" fill="none" stroke="#ffbe78" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+          <path d="M106,68 C115,82 116,102 115,118" fill="none" stroke="#ffae5c" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </g>
+
+      <g transform="translate(855, 338)">
+        <ellipse cx="0" cy="10" rx="46" ry="10" fill="#08040d" opacity="0.85" />
+
+        <rect x="-34" y="-4" width="68" height="11" rx="5" transform="rotate(14)" fill="#4a2818" stroke="#2b150b" stroke-width="1" />
+        <rect x="-34" y="-4" width="68" height="11" rx="5" transform="rotate(-14)" fill="#5c331e" stroke="#2b150b" stroke-width="1" />
+        <ellipse cx="0" cy="2" rx="18" ry="5" fill="#ff5722" opacity="0.85" />
+
+        <ellipse cx="-36" cy="8" rx="9" ry="5.5" fill="#3b3247" />
+        <ellipse cx="-20" cy="12" rx="10" ry="6" fill="#4c4059" />
+        <ellipse cx="0" cy="14" rx="11" ry="6" fill="#352c40" />
+        <ellipse cx="21" cy="12" rx="10" ry="6" fill="#4c4059" />
+        <ellipse cx="36" cy="8" rx="9" ry="5.5" fill="#3b3247" />
+
+        <g class="campfire-flames">
+          <path class="flame-outer" d="M-22,2 C-26,-24 -8,-42 0,-64 C10,-42 26,-24 22,2 C14,8 -14,8 -22,2 Z" fill="#ff5e1a" opacity="0.9" />
+          <path class="flame-mid" d="M-15,2 C-18,-18 -5,-34 2,-50 C8,-34 19,-18 15,2 C9,6 -9,6 -15,2 Z" fill="#ff9d2e" opacity="0.95" />
+          <path class="flame-core" d="M-8,3 C-10,-10 -3,-22 0,-32 C4,-22 10,-10 8,3 C4,5 -4,5 -8,3 Z" fill="#ffe680" />
+        </g>
+
+        <circle class="fire-spark spark-1" cx="-6" cy="-52" r="1.8" fill="#ffd269" />
+        <circle class="fire-spark spark-2" cx="8" cy="-64" r="1.4" fill="#ff9d2e" />
+        <circle class="fire-spark spark-3" cx="-2" cy="-74" r="1.2" fill="#ffe680" />
+      </g>
+    </svg>
+  </div>
+
+  <div id="main-photo-rain" class="photo-rain-container main-rain"></div>
+
+  <main class="main-container">
+    <header class="page-header">
+      <h2>Nuestras Canciones Especiales</h2>
+      <p>Toca una carta para abrir su melodía o deja que el destino elija 💌</p>
+
+      <button id="random-card-btn" class="random-card-btn" type="button">
+        Abrir una carta al azar 🎲
+      </button>
+    </header>
+
+    <section class="envelopes-grid">
+
+      <div class="envelope-wrapper"
+           data-id="1"
+           data-title="Amor Real"
+           data-artist="Sin Bandera"
+           data-photo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSwEMWl7NeXC-h15Tiy81IIsPAtWWa3Kpstb3KpAY7Og&s=10"
+           data-video="musica/amorreal.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Amor Real</p>
+          <span class="preview-artist">Sin Bandera</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #1</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="2"
+           data-title="No Sé Si Es Amor"
+           data-artist="Reik"
+           data-photo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGwn_8zUBoBSRocTyBSjlmMvj1YmQBLN9-ylsZTa8pQw&s=10"
+           data-video="musica/nosesiesamor.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">No Sé Si Es Amor</p>
+          <span class="preview-artist">Reik</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #2</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="3"
+           data-title="Qué Vida La Mía"
+           data-artist="Reik"
+           data-photo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGwn_8zUBoBSRocTyBSjlmMvj1YmQBLN9-ylsZTa8pQw&s=10"
+           data-video="musica/quevidalamia.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Qué Vida La Mía</p>
+          <span class="preview-artist">Reik</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #3</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="4"
+           data-title="Que Me Alcance La Vida"
+           data-artist="Sin Bandera"
+           data-photo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSwEMWl7NeXC-h15Tiy81IIsPAtWWa3Kpstb3KpAY7Og&s=10"
+           data-video="musica/quemealcancelavida.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Que Me Alcance La Vida</p>
+          <span class="preview-artist">Sin Bandera</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #4</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="5"
+           data-title="Lo Arriesgo Todo"
+           data-artist="Bruno Mars"
+           data-photo="https://cdn-images.dzcdn.net/images/artist/90f0b5b11df4f87ee878f38569b5995b/500x500-000000-80-0-0.jpg"
+           data-video="musica/loarriesgotodo.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Lo Arriesgo Todo</p>
+          <span class="preview-artist">Bruno Mars</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #5</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="6"
+           data-title="Mi princesa"
+           data-artist="Victor Muñoz"
+           data-photo="https://cdn-images.dzcdn.net/images/artist/d10aa05f7a2d8bbf672f51d0c5df23e2/500x500-000000-80-0-0.jpg"
+           data-video="musica/miprincesa.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Mi princesa</p>
+          <span class="preview-artist">Victor Muñoz</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #6</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="7"
+           data-title="Veo En Ti La Luz"
+           data-artist="Danna Paola & Chayanne"
+           data-photo="https://f.rpp-noticias.io/2020/02/16/252025_901638.jpg?width=1020&quality=80"
+           data-video="musica/veoentilaluz.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Veo En Ti La Luz</p>
+          <span class="preview-artist">Danna Paola & Chayanne</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #7</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="8"
+           data-title="Entra En Mi Vida"
+           data-artist="Sin Bandera"
+           data-photo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSwEMWl7NeXC-h15Tiy81IIsPAtWWa3Kpstb3KpAY7Og&s=10"
+           data-video="musica/entraenmivida.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Entra En Mi Vida</p>
+          <span class="preview-artist">Sin Bandera</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #8</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="9"
+           data-title="Las Cosas Pequeñas"
+           data-artist="Prince Royce"
+           data-photo="https://peopleenespanol.com/thmb/OULs-Eka1j-LBMy3tAuO-Uq6Ky8=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(149x0:151x2):format(webp)/prince-royce_070110_300-3e2be118f8a945c8a7f338ebf9e94966.jpg"
+           data-video="musica/lascosaspequenas.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Las Cosas Pequeñas</p>
+          <span class="preview-artist">Prince Royce</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #9</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="10"
+           data-title="This I Promise You"
+           data-artist="NSYNC"
+           data-photo="https://www.lanacion.com.ar/resizer/v2/nsync-fue-nominada-a-ocho-IAWDARMXCRHK5OAJAWC5YCUVK4.jpg?auth=66ec410d4ce5962d4082dfd1ba73a51238ce28ae64f7f184e81afdd9018cfca4&width=1200&height=800&quality=70&smart=true"
+           data-video="musica/sisientefrio.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">This I Promise You</p>
+          <span class="preview-artist">NSYNC</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #10</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="11"
+           data-title="Todo Cambio"
+           data-artist="Camila"
+           data-photo="https://www.billboard.com/wp-content/uploads/2023/05/Camila-cr-Courtesy-of-Sony-Music-press-2023-billboard-1548.jpg?w=942&h=628&crop=1"
+           data-video="musica/todocambio.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Todo Cambio</p>
+          <span class="preview-artist">Camila</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #11</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+            <div class="envelope-wrapper"
+           data-id="12"
+           data-title="Hecha para Mi"
+           data-artist="Prince Royce"
+           data-photo="https://peopleenespanol.com/thmb/OULs-Eka1j-LBMy3tAuO-Uq6Ky8=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(149x0:151x2):format(webp)/prince-royce_070110_300-3e2be118f8a945c8a7f338ebf9e94966.jpg"
+           data-video="musica/hechaparami.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Hecha para Mi</p>
+          <span class="preview-artist">Prince Royce</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #12</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <div class="envelope-wrapper"
+           data-id="13"
+           data-title="Tan Sólo un Minuto"
+           data-artist="Río Roma"
+           data-photo="https://peopleenespanol.com/thmb/2E-miOMy9hfxxJTQ_Coc4mWx3gk=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(329x0:331x2):format(webp)/rio_roma-43f63aaad25744fc9a8de0c85275d001.jpg"
+           data-video="musica/tansolounminuto.mp3">
+        <div class="envelope-back"></div>
+        <div class="torn-edge"></div>
+        <div class="letter-preview">
+          <p class="preview-title">Tan Sólo un Minuto</p>
+          <span class="preview-artist">Río Roma</span>
+        </div>
+        <div class="envelope-pocket">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom">
+            <span class="envelope-label">Carta #13</span>
+          </div>
+        </div>
+        <div class="flap-top"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+    </section>
+
+    <div class="next-chapter-container">
+      <a href="timeline.html" class="next-chapter-btn">
+        Siguiente Capítulo
+      </a>
+    </div>
+  </main>
+
+  <div id="letter-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="expanded-letter">
+      <button id="close-modal-btn" class="close-btn" title="Cerrar carta">✕</button>
+
+      <img id="corner-photo-1" class="corner-polaroid" src="" alt="" />
+      <img id="corner-photo-2" class="corner-polaroid" src="" alt="" />
+      <img id="corner-photo-3" class="corner-polaroid" src="" alt="" />
+
+      <div class="letter-paper-content">
+        <div class="artist-photo-frame">
+          <img id="modal-artist-img" src="" alt="Foto del artista" />
+        </div>
+
+        <div class="song-info">
+          <span id="modal-card-number" class="card-badge">Carta #1</span>
+          <h3 id="modal-song-title" class="song-title">Título de la Canción</h3>
+          <p id="modal-artist-name" class="artist-name">Artista</p>
+        </div>
+
+        <div id="modal-video-container" class="video-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

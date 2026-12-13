@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070510" />
+  <title>El Hilo Rojo - Aniversario N:3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="timeline.css" />
+</head>
+<body>
+
+  <div class="starry-backdrop" aria-hidden="true">
+    <div class="stars-layer stars-1"></div>
+    <div class="stars-layer stars-2"></div>
+    <div class="stars-layer stars-3"></div>
+  </div>
+
+  <nav class="top-nav">
+    <a href="index.html" class="back-link">← Volver a las Cartas</a>
+  </nav>
+
+  <header class="timeline-header">
+    <div class="fate-ribbon-icon" aria-hidden="true">
+      <svg viewBox="0 0 180 70" class="header-ribbon-svg">
+        <path d="M10,45 C45,5 70,65 90,35 C110,5 135,65 170,25" fill="none" stroke="#ff1e42" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60,35 C72,12 88,18 90,35 C92,52 108,58 120,35" fill="none" stroke="#ff5c77" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+        <circle cx="90" cy="35" r="5" fill="#ffccd5" />
+      </svg>
+    </div>
+    <h1>Nuestro hilo rojo :3</h1>
+  </header>
+
+  <p id="scroll-hint" class="scroll-hint" aria-hidden="true">Desliza por favor ;-; <span class="scroll-hint-arrow">→</span></p>
+
+  <div class="timeline-viewport">
+    <button id="timeline-prev" class="timeline-nav timeline-nav-prev" type="button" aria-label="Recuerdo anterior">‹</button>
+    <button id="timeline-next" class="timeline-nav timeline-nav-next" type="button" aria-label="Recuerdo siguiente">›</button>
+
+    <main id="timeline-scroller" class="timeline-wrapper" tabindex="0" aria-label="Línea de tiempo: desliza hacia los lados para avanzar">
+
+    <div id="timeline-stage" class="timeline-container">
+
+      <svg id="red-thread-svg" class="red-thread-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="crimson-fiber" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b8b" />
+            <stop offset="35%" stop-color="#e6002e" />
+            <stop offset="70%" stop-color="#b80024" />
+            <stop offset="100%" stop-color="#ff2a55" />
+          </linearGradient>
+        </defs>
+
+        <path id="thread-ghost-path" class="thread-ghost-path" d="" />
+        <path id="thread-loose-strand" class="thread-loose-strand" d="" />
+        <path id="thread-glow-path" class="thread-glow-path" d="" />
+        <path id="thread-main-path" class="thread-main-path" d="" />
+        <path id="thread-twist-texture" class="thread-twist-texture" d="" />
+
+        <g id="thread-needle" class="thread-needle">
+          <circle r="11" class="needle-halo" />
+          <circle r="3.2" class="needle-core" />
+        </g>
+      </svg>
+
+      <section class="future-destination intro-destination reveal-node">
+        <div class="thread-anchor future-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">♾️</span>
+        </div>
+
+        <div class="future-card intro-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+
+          <span class="node-date">inicio</span>
+          <h2 class="future-title">El Hilo Rojo</h2>
+          <div class="node-message future-message">
+            <p>
+              Dicen que un hilo rojo invisible conecta a aquellos que están destinados a encontrarse, sin importar el tiempo, el lugar o las circunstancias. El hilo se puede estirar o contraer, pero nunca romper.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Nacimiento</span>
+          <h2 class="node-title">Una nueva vida</h2>
+          <div class="node-photo-frame">  
+            <img src="pareja/nacimiento.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+               Quien diria que todo empieza con el nacimiento, desde el momento en que dio su primer respiro al mundo usted ya estaba destinada con aquel hilo rojo a estar conmigo.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">El Comienzo</span>
+          <h2 class="node-title">Cuando Nuestros Caminos Se Cruzaron</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/inicio.jpeg" alt="Recuerdo 1" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              recuerdo que desde el primer minuto en el cual te vi me enoje un poco contigo por llegar tarde jaja, aun que enseguida dicho enojo se disolvió al ver tu dulce cara, tu personalidad recatada y timida me llamo la atencion aun que me evitabas todo el tiempo porque no querias sentarte al lado mio.
+              en el carrusel malcriada.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node right-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Primer dia de novios</span>
+          <h2 class="node-title">Nuestro segundo recuerdo</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/grandia.jpeg" alt="Recuerdo 2" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Aqui pasamos un tiempo hasta que nos volvimos a ver, pasamos 3 meses conociendonos y estableciendo una linda amistad, hasta que llego el dia en que estaba nervioso, a pesar que sabia que te gustaba,
+              me surgia la duda sobre si me aceptarias sin embargo y para mi suerte, me dijiste que si, felizmente entre al cine contigo y alli fue donde entablamos nuestro primer beso y wonka fue testigo de aquello:3.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Casa de olmedo</span>
+          <h2 class="node-title">Dia de comida</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/regañada.jpeg" alt="Recuerdo 3" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              recuerdo este dia tan bien que me da risa, te vestiste de una forma tan hermosa que no podia describir el como me sentia, tus ojitos cafes claro al sol se complementaban de una forma hermosa que daban ganas de apreciarlos para siempre,
+              su linda blusa blanquita con lineas celeste (no se como describirlo XD) y su lindo pantalon de tela oscuro, ese dia me reto mi ama por llegar tarde a la casa pero la fotito que nos tomamos juntos lo hizo inolvidable :3.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node right-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Primer aniversario</span>
+          <h2 class="node-title">Nuestro gran dia</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/pareja4.png" alt="Recuerdo 4" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Y al fin llegamos aqui, despues de tantos dias de novios, recuerdos lindos, celos suyos y peleas, llegamos a nuestro aniversario de noviecitos, recuerdo que aqui estaba preocupado ya que no tenia mucho dinero para aquel dia y tuve que recurrir en ir al centro para vender latas y reunir mas que sea llevarla a algo decente (ese dia me correteo un perro chiquito XD)
+              de aqui continuamos disfrutando de la compañia del otro.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Juego de cartas</span>
+          <h2 class="node-title">Humillada total XD</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/humill.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Recuerdo que aquel dia estabas insistente en jugar una partida mas junto tus amistades de la U, yo me deaba ganar de ellas con tal de quedad 1vs1 junto con usted y ganarle jajaja, al punto que en una jugada cuando ya quedamos los 2 solos 
+              me salio un maso de cartas bien rico para pegarle una arrastrada con esa baraja XDDDDD.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Adiccion a morder</span>
+          <h2 class="node-title">Primera mordida </h2>
+          <div class="node-photo-frame">
+            <img src="pareja/primeramordida.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+               Honestamente no recuerdo cuando fue la primera vez que te mordi pero creo que fue aqui, la primera vez que mis dientes tocaron su suave piel de niña senti una pequeña explocion en mi cabeza que me decia
+               "muerdela mas, vamos vamos" desde ese momento me di cuenta que me volvi adicto a morderla, poco a poco esas ganas se volvieron mas intensas al punto que me daba ansiedad no poderlo hacer 24/7 ;3.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">tablita extra</span>
+          <h2 class="node-title">foto honoraria</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/iluminacion.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Debo adtimir que en esa foto te vez tan pero tan linda que la luz que la ilumino su dulce rostro cautivo mi mirada, es increible el como una foto puede causarme tal euforia por usted, 
+              tanto que la puse como honorario en esa parte jaja.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Cumpleañera</span>
+          <h2 class="node-title">21 añitos</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/21años.jpeg  " alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              20 años ya? guau!!, que rapido a pasado el tiempo, aqui en este cumpleaños te regale al señor pulpo, el peluche que te gusto cuando fuimos al shopping, te vi emocionada cuando lo visto incluso se te iluminaron los ojitos marrones que tiene, enseguida se me marco en la mente que tenia que comprarte aquel peluche si o si,
+              asi que me puse manos a la obra en la chambita para darle su regalito sorpresa (te tengo que confesar que igualmente iba a comprar algo para tu cumpleaños, el maquillaje era solo una distracion ñuejejeej).
+            </p>
+          </div>
+        </div>
+      </article>
+
+            <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Dia 1: practicas</span>
+          <h2 class="node-title">Primer día de chamba</h2>
+          <div class="node-photo-frame">
+            <img src="pareja/trabajo.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+               Recuerdo que este fue un dia bastante ajetreado, estabas nerviosa..... bueno realmente estabamos nerviosos, usted por sus practicas y yo porque no sabia si me la iban a tratar bien en el sitio donde iria
+               pero por fortuna de Dios me le toco en un buen lugar, me da risa que practicamente le paso de todo aquella vez, primer estabamos comiendo y se le mancho la ropita, se le perdian las cosas, no sabia a ciencia cierta donde ibas
+               y para rematarla se le exploto el boton del pantalon, por suerte como su novio que soy me puse manos a la obra y me fui a revolser sus asuntitos, le puse su recargita para que este comunicada con su mama, busco botones e hilo, toallitas humedas etc, efectivamente 
+               fue un dia intenso pero valio la pena ya que a la final se logro, tuve que acompañarte a tu primer dia porque me daba miedo que me le pasara algo en el transcurso del camino, que hermosa se veia mi niñita ejecutiva:3.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Desayuno</span>
+          <h2 class="node-title">comidita en el ginger</h2>
+          <div class="node-photo-frame">  
+            <img src="pareja/ginger.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Un dia antes de iniciar el nuevo semestre de universidad nos decidimos en ir a desayunar un ratito en el ginger despues de no vernos un tiempo, aqui reafirme lo que ya sabia, efectivamente eres hermosa, tu linda expresion de niña daban ganas
+              de apacharrarla con fuerza y no soltarla, la forma la cual se peino le quedaba de una forma fasinante, en mi pensamientos me dije "guau, enserio es mi novia?".
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Foto</span>
+          <h2 class="node-title">Generado por ia</h2>
+          <div class="node-photo-frame">  
+            <img src="pareja/gemini.jpg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+              Esta foto me tomo bastante tiempo recrearla porque a IA andaba de necia con eso de rostros humanos tiene prohibido en temas de manejo de imagen xddd.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="timeline-node left-node reveal-node">
+        <div class="thread-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">❤️</span>
+        </div>
+        
+        <div class="node-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+          <span class="node-date">Dia de elecciones</span>
+          <h2 class="node-title">Miembro de mesa principal XD</h2>
+          <div class="node-photo-frame">  
+            <img src="pareja/votacion.jpeg" alt="Recuerdo 5" decoding="async" />
+          </div>
+          <div class="node-message">
+            <p>
+               En esta pude ver sido testigo de tu primer dia como miembro de mesa, aun que me ese dia estaba bien nervioso por usted por miedo a que me le pase algo, tanto que le puse una recarga
+               para que me mantenga comunidado, por suerte mi apa se ofrecio a llevarla para la casita y asi poder volver sana y salva su hogar, fue una experiencia chistosa y estresante para usted verdad :3?.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <section class="future-destination reveal-node">
+        <div class="thread-anchor future-anchor" aria-hidden="true">
+          <span class="knot-ring"></span>
+          <span class="knot-heart">♾️</span>
+        </div>
+
+        <div class="future-card">
+          <span class="node-pin" aria-hidden="true"></span>
+          <svg class="red-bow-svg" viewBox="0 0 140 60" aria-hidden="true">
+            <path d="M70,30 C45,5 15,12 22,32 C28,48 52,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 C95,5 125,12 118,32 C112,48 88,38 70,30 Z" fill="none" stroke="#e6002e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M70,30 Q52,48 38,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <path d="M70,30 Q88,48 102,58" fill="none" stroke="#ff2a55" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="30" r="5" fill="#ffccd5" stroke="#b80024" stroke-width="2"/>
+          </svg>
+
+          <span class="node-date">Aniversario N:3</span>
+          <h2 class="future-title">Mensaje Sobre Nuestro Futuro</h2>
+          <div class="node-message future-message">
+            <p>
+              Este hilo rojo no termina aquí, apenas estamos tejiendo los primeros capítulos de todo lo que nos espera. Prometo seguir cuidando lo nuestro, cumpliendo sueños de tu mano y eligiéndote cada día de mi vida. ¡Feliz aniversario N:3 negrita.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    </main>
+  </div>
+
+  <script src="timeline.js"></script>
+</body>
+</html>
