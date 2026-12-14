@@ -16,6 +16,8 @@ window.addEventListener("DOMContentLoaded", () => {
   const anchors = Array.from(document.querySelectorAll(".thread-anchor"));
   const emaCards = Array.from(document.querySelectorAll(".node-card, .future-card"));
 
+  const isLite = window.matchMedia("(max-width: 820px), (hover: none)").matches;
+
   let totalPathLength = 0;
   let anchorLengths = [];
   let xProfile = [];
@@ -26,6 +28,7 @@ window.addEventListener("DOMContentLoaded", () => {
   let progressVelocity = 0;
   let lastFrameTime = 0;
   let rafId = null;
+  let drawnProgress = -1;
 
   let lastScrollLeft = scroller ? scroller.scrollLeft : 0;
   let lastScrollSampleTime = performance.now();
@@ -51,6 +54,20 @@ window.addEventListener("DOMContentLoaded", () => {
       .join("\n")
       .trim();
   });
+
+  const onScreen = new Set();
+  if ("IntersectionObserver" in window) {
+    const screenObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("en-pantalla", entry.isIntersecting);
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      });
+    }, { rootMargin: "0px 10%" });
+    revealNodes.forEach((node) => screenObserver.observe(node));
+  } else {
+    revealNodes.forEach((node) => onScreen.add(node));
+  }
 
   function enablePendulumAfterEntrance(node) {
     const card = node.querySelector(".node-card, .future-card");
@@ -279,7 +296,17 @@ window.addEventListener("DOMContentLoaded", () => {
     cardPendulums.forEach((item) => {
       if (!item.parentNode || !item.parentNode.classList.contains("is-visible")) return;
 
-      const targetAngle = rawTargetAngle * item.inertiaFactor;
+      // Solo se balancean las tarjetas que se ven
+      if (!onScreen.has(item.parentNode)) {
+        if (item.angle !== 0 || item.angularVelocity !== 0) {
+          item.angle = 0;
+          item.angularVelocity = 0;
+          item.card.style.transform = "";
+        }
+        return;
+      }
+
+      const targetAngle = rawTargetAngle * item.inertiaFactor * (isLite ? 0.5 : 1);
 
       const springForce = (targetAngle - item.angle) * item.stiffness;
       const dampingForce = -item.angularVelocity * item.damping;
@@ -291,7 +318,9 @@ window.addEventListener("DOMContentLoaded", () => {
       if (Math.abs(item.angle) > 0.05 || Math.abs(item.angularVelocity) > 0.05 || Math.abs(rawTargetAngle) > 0.05) {
         anyCardSwinging = true;
         const rotY = item.angle * 0.2;
-        item.card.style.transform = `rotate(${item.angle.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        item.card.style.transform = isLite
+          ? `rotate(${item.angle.toFixed(2)}deg)`
+          : `rotate(${item.angle.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       } else if (item.angle !== 0 || item.angularVelocity !== 0) {
         item.angle = 0;
         item.angularVelocity = 0;
@@ -318,7 +347,9 @@ window.addEventListener("DOMContentLoaded", () => {
     currentProgress = Math.max(0, Math.min(1, currentProgress));
 
     const speedMagnitude = Math.abs(diff) + Math.abs(progressVelocity);
-    applyThreadVisuals(currentProgress, speedMagnitude);
+    if (Math.abs(currentProgress - drawnProgress) > 0.0002) {
+      applyThreadVisuals(currentProgress, speedMagnitude);
+    }
 
     const isPendulumActive = updatePendulumPhysics(dt);
     const isThreadMoving = Math.abs(targetProgress - currentProgress) > 0.00035 || Math.abs(progressVelocity) > 0.00035;
@@ -333,6 +364,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function applyThreadVisuals(progress, speedMagnitude) {
+    drawnProgress = progress;
     const drawnLength = totalPathLength * progress;
     const offset = Math.max(0, totalPathLength - drawnLength).toFixed(1);
 
@@ -434,15 +466,13 @@ window.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pointercancel", endDrag);
   scroller.addEventListener("dragstart", (event) => event.preventDefault());
 
-  let rebuildQueued = false;
+  let rebuildTimer = null;
   function queueRebuild() {
-    if (rebuildQueued) return;
-    rebuildQueued = true;
-    requestAnimationFrame(() => {
-      rebuildQueued = false;
+    clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(() => {
       buildOrganicThreadPath();
       updateControls();
-    });
+    }, 120);
   }
 
   buildOrganicThreadPath();
@@ -467,8 +497,7 @@ window.addEventListener("DOMContentLoaded", () => {
       fitPhoto(img);
     } else {
       img.addEventListener("load", () => {
-        fitPhoto(img);
-        queueRebuild();
+        fitPhoto(img); // si cambia el tamaño, ResizeObserver rehace el hilo
       }, { once: true });
     }
   });
@@ -490,5 +519,4 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  window.addEventListener("load", queueRebuild);
 });
